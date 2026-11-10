@@ -66,12 +66,12 @@ jobs:
           import time
 
           while True:
-              print("Installing dependencies (60-second attempt timeout)...", flush=True)
+              print("Installing dependencies (120-second attempt timeout)...", flush=True)
               proc = subprocess.Popen(
                   ["bash", "scripts/check-deps.sh"],
                   start_new_session=True,
               )
-              deadline = time.monotonic() + 60
+              deadline = time.monotonic() + 120
               while proc.poll() is None and time.monotonic() < deadline:
                   time.sleep(min(0.5, max(0, deadline - time.monotonic())))
 
@@ -94,7 +94,8 @@ jobs:
                   continue
 
               if status != 0:
-                  raise SystemExit(status)
+                  print(f"Dependency install failed with exit code {status}; retrying immediately.", flush=True)
+                  continue
               print("Dependencies installed successfully.", flush=True)
               break
           PY
