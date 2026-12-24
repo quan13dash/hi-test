@@ -8,90 +8,18 @@
   },
   "source": {
     "type": "website",
-    "url": ""
+    "url": "https://quan13dash.github.io/IDFB_2_Voting"
   },
-  "widgets": [
-    {
-      "id": "iframe-7la5td",
-      "type": "iframe",
-      "enabled": true,
-      "zIndex": 5,
-      "label": "Embed",
-      "text": "",
-      "url": "https://the-final-fysc.vercel.app/leaderboard/index.html",
-      "timezone": "UTC",
-      "format": "24h",
-      "position": {
-        "x": 0,
-        "y": 0,
-        "xUnit": "%",
-        "yUnit": "%"
-      },
-      "size": {
-        "width": 100,
-        "height": 100,
-        "widthUnit": "%",
-        "heightUnit": "%"
-      }
-    }
-  ],
-  "music": [
-    {
-      "id": "track-hnn18q",
-      "title": "",
-      "url": "https://youtu.be/JNl1_hRwpXE",
-      "enabled": true
-    },
-    {
-      "id": "track-bpfsa7",
-      "title": "",
-      "url": "https://youtu.be/BLO6LRPMUp8",
-      "enabled": true
-    },
-    {
-      "id": "track-eyji0c",
-      "title": "",
-      "url": "https://youtu.be/hm0POP-uUY4",
-      "enabled": true
-    },
-    {
-      "id": "track-w8u8he",
-      "title": "",
-      "url": "https://youtu.be/ANygbRCuwZo",
-      "enabled": true
-    },
-    {
-      "id": "track-gfr3wx",
-      "title": "",
-      "url": "https://youtu.be/SvRFNNbxuAk",
-      "enabled": true
-    },
-    {
-      "id": "track-bf6rdj",
-      "title": "",
-      "url": "https://youtu.be/kHLQF8_NFrM",
-      "enabled": true
-    },
-    {
-      "id": "track-c6y4ze",
-      "title": "",
-      "url": "https://youtu.be/bzehQ60b3XI",
-      "enabled": true
-    },
-    {
-      "id": "track-fbn8rx",
-      "title": "",
-      "url": "https://youtu.be/pFptt7Cargc",
-      "enabled": true
-    }
-  ],
+  "widgets": [],
+  "musicPlaylist": "",
+  "music": [],
   "brand": {
     "name": "CurtisPlays",
     "accent": "#f0a202"
   },
   "video": {
-    "width": 1280,
-    "height": 720,
+    "width": 1600,
+    "height": 900,
     "fps": 30,
     "bitrate": "2500k"
   }
