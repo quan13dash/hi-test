@@ -1,10 +1,10 @@
 {
-  "title": "Live Stream",
-  "subtitle": "Broadcasting from GitHub Actions",
+  "title": "IDFB 2 Voting is setting up...",
+  "subtitle": "Coming in shortly!",
   "background": {
-    "type": "gradient",
+    "type": "image",
     "value": "linear-gradient(145deg, #0b1220 0%, #13233f 45%, #0f3d3a 100%)",
-    "imageUrl": ""
+    "imageUrl": "https://i.ibb.co/3mRH1L2c/thanks-CE8r-Y5fk.png"
   },
   "source": {
     "type": "website",
@@ -14,7 +14,7 @@
   "musicPlaylist": "",
   "music": [],
   "brand": {
-    "name": "CurtisPlays",
+    "name": "M4thQuan58",
     "accent": "#f0a202"
   },
   "video": {
