@@ -1,8 +1,8 @@
 {
-  "title": "Setting up stream... (IDFB 2)",
-  "subtitle": "Please wait...",
+  "title": "Setting up stream...",
+  "subtitle": "Please wait!",
   "background": {
-    "type": "image",
+    "type": "gradient",
     "value": "linear-gradient(145deg, #0b1220 0%, #13233f 45%, #0f3d3a 100%)",
     "imageUrl": ""
   },
@@ -38,9 +38,81 @@
   "musicPlaylist": "",
   "music": [
     {
-      "id": "track-eya6mt",
-      "title": "",
-      "url": "",
+      "id": "track-123456",
+      "title": "Isn't That What Foes Are For",
+      "url": "https://youtu.be/-wtCRZjEaRc",
+      "enabled": true
+    },
+    {
+      "id": "track-123457",
+      "title": "Lade",
+      "url": "https://youtu.be/lfw1fN0HNxs",
+      "enabled": true
+    },
+    {
+      "id": "track-123458",
+      "title": "Infetterence",
+      "url": "https://youtu.be/eMJdJXQH2SM",
+      "enabled": true
+    },
+    {
+      "id": "track-123459",
+      "title": "Gamla",
+      "url": "https://youtu.be/V7F6vyGDaNI",
+      "enabled": true
+    },
+    {
+      "id": "track-123460",
+      "title": "Breakup Simulator Lite",
+      "url": "https://youtu.be/YBeg-BRGk6k",
+      "enabled": true
+    },
+    {
+      "id": "track-123461",
+      "title": "Even After",
+      "url": "https://youtu.be/bOVlE_EhGAk",
+      "enabled": true
+    },
+    {
+      "id": "track-123462",
+      "title": "Famous 600K",
+      "url": "https://youtu.be/KMxCkN2oZCI",
+      "enabled": true
+    },
+    {
+      "id": "track-123463",
+      "title": "Hallway",
+      "url": "https://youtu.be/lnJ9FTDEjOc",
+      "enabled": true
+    },
+    {
+      "id": "track-223463",
+      "title": "Bee Hunter",
+      "url": "https://youtu.be/B-m5CCVKteE",
+      "enabled": true
+    },
+    {
+      "id": "track-223464",
+      "title": "Flamewall",
+      "url": "https://youtu.be/Iq7j441JMbA",
+      "enabled": true
+    },
+    {
+      "id": "track-223465",
+      "title": "Shiawase",
+      "url": "https://youtu.be/N-V3zqvtbCM",
+      "enabled": true
+    },
+    {
+      "id": "track-223466",
+      "title": "Nuke Powder",
+      "url": "https://youtu.be/F44f57YzC9M",
+      "enabled": true
+    },
+    {
+      "id": "track-123466",
+      "title": "IDFB Theme",
+      "url": "https://youtu.be/EoNqjEHpx8w",
       "enabled": true
     }
   ],
