@@ -1,8 +1,8 @@
 {
-  "title": "Live Stream",
-  "subtitle": "Broadcasting from GitHub Actions",
+  "title": "Setting up stream... (IDFB 2)",
+  "subtitle": "Please wait...",
   "background": {
-    "type": "gradient",
+    "type": "image",
     "value": "linear-gradient(145deg, #0b1220 0%, #13233f 45%, #0f3d3a 100%)",
     "imageUrl": ""
   },
@@ -18,7 +18,7 @@
       "zIndex": 5,
       "label": "Embed",
       "text": "",
-      "url": "https://the-final-fysc.vercel.app/leaderboard/index.html",
+      "url": "https://quan13dash.github.io/IDFB_2_Voting/",
       "timezone": "UTC",
       "format": "24h",
       "position": {
@@ -38,62 +38,20 @@
   "musicPlaylist": "",
   "music": [
     {
-      "id": "track-hnn18q",
+      "id": "track-eya6mt",
       "title": "",
-      "url": "https://youtu.be/JNl1_hRwpXE",
+      "url": "",
       "enabled": true
-    },
-    {
-      "id": "track-bpfsa7",
-      "title": "",
-      "url": "https://youtu.be/BLO6LRPMUp8",
-      "enabled": true
-    },
-    {
-      "id": "track-eyji0c",
-      "title": "",
-      "url": "https://youtu.be/hm0POP-uUY4",
-      "enabled": true
-    },
-    {
-      "id": "track-w8u8he",
-      "title": "",
-      "url": "https://youtu.be/ANygbRCuwZo",
-      "enabled": true
-    },
-    {
-      "id": "track-gfr3wx",
-      "title": "",
-      "url": "https://youtu.be/SvRFNNbxuAk",
-      "enabled": true
-    },
-    {
-      "id": "track-bf6rdj",
-      "title": "",
-      "url": "https://youtu.be/kHLQF8_NFrM",
-      "enabled": true
-    },
-    {
-      "id": "track-c6y4ze",
-      "title": "",
-      "url": "https://youtu.be/bzehQ60b3XI",
-      "enabled": true
-    },
-    {
-      "id": "track-fbn8rx",
-      "title": "",
-      "url": "https://youtu.be/pFptt7Cargc",
-      "enabled": false
     }
   ],
   "brand": {
-    "name": "CurtisPlays",
-    "accent": "#f0a202"
+    "name": "M4thQuan58",
+    "accent": "#00fa9a"
   },
   "video": {
-    "width": 1280,
-    "height": 720,
-    "fps": 30,
-    "bitrate": "2500k"
+    "width": 1600,
+    "height": 900,
+    "fps": 36,
+    "bitrate": "2763k"
   }
 }
