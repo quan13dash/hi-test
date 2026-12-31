@@ -35,6 +35,7 @@
       }
     }
   ],
+  "musicPlaylist": "",
   "music": [
     {
       "id": "track-hnn18q",
@@ -82,7 +83,7 @@
       "id": "track-fbn8rx",
       "title": "",
       "url": "https://youtu.be/pFptt7Cargc",
-      "enabled": true
+      "enabled": false
     }
   ],
   "brand": {
