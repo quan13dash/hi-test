@@ -19,6 +19,40 @@ except subprocess.TimeoutExpired:
     except ProcessLookupError:
         pass
     proc.wait()
+    # Kill the whole action and rerun it immediately on a fresh runner:
+    # dispatch the same workflow again, then cancel this run. The reason
+    # input carries a retry counter so a permanently slow install cannot
+    # loop forever (max 3 reruns).
+    import re
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    run_id = os.environ.get("GITHUB_RUN_ID", "")
+    ref = os.environ.get("GITHUB_WORKFLOW_REF", "")
+    workflow = ref.split("@")[0].rsplit("/", 1)[-1] if ref else ""
+    # Retry counter in a repo variable (workflow inputs are not exposed as
+    # env here), reset by any successful install below via the same variable.
+    retries = 0
+    if repo:
+        got = subprocess.run(
+            ["gh", "variable", "get", "INSTALL_TIMEOUT_RERUNS", "--repo", repo],
+            capture_output=True, text=True, check=False,
+        )
+        m = re.search(r"(\d+)", got.stdout or "")
+        retries = int(m.group(1)) if m else 0
+    if repo and run_id and workflow and retries < 3:
+        segment = os.environ.get("SEGMENT_NUMBER", "1")
+        print(f"Dispatching fresh {workflow} run (rerun {retries + 1}/3) and cancelling this run", flush=True)
+        subprocess.run(
+            ["gh", "workflow", "run", workflow, "--repo", repo,
+             "-f", f"segment={segment}",
+             "-f", f"reason=install-timeout-rerun-{retries + 1}"],
+            check=False,
+        )
+        subprocess.run(
+            ["gh", "variable", "set", "INSTALL_TIMEOUT_RERUNS",
+             "--body", str(retries + 1), "--repo", repo],
+            check=False,
+        )
+        subprocess.run(["gh", "run", "cancel", run_id, "--repo", repo], check=False)
     sys.exit(124)
 PYEOF
 fi
@@ -65,4 +99,7 @@ fi
 
 ffmpeg -version | head -n 1
 yt-dlp --version
+if [[ -n "${GITHUB_REPOSITORY:-}" ]] && command -v gh >/dev/null 2>&1; then
+  gh variable set INSTALL_TIMEOUT_RERUNS --body "0" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || true
+fi
 echo "==> Dependencies ready"
