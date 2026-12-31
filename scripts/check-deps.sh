@@ -1,11 +1,26 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Self-enforce the 2-minute budget: the workflow's SIGTERM does not stop
-# sudo/apt-get (it ignores it while dpkg runs and keeps the dpkg lock, so
-# retries stall on the lock). timeout -k escalates to SIGKILL, which does.
-if [[ -z "${CHECK_DEPS_WRAPPED:-}" ]] && command -v timeout >/dev/null 2>&1; then
-  CHECK_DEPS_WRAPPED=1 exec timeout -k 10 115 bash "$0" "$@"
+# Self-enforce the 2-minute budget with a process-group kill. Plain
+# `timeout` only signals the script leader: sudo/apt-get ignore SIGTERM
+# while dpkg runs and survive as orphans holding the dpkg lock, so the
+# install ran 7+ minutes despite the limit. Run the real script in its own
+# session and SIGKILL the whole group at the deadline.
+if [[ -z "${CHECK_DEPS_WRAPPED:-}" ]] && command -v python3 >/dev/null 2>&1; then
+  CHECK_DEPS_WRAPPED=1 exec python3 - "$0" "$@" <<'PYEOF'
+import os, signal, subprocess, sys
+proc = subprocess.Popen(["bash", sys.argv[1], *sys.argv[2:]], start_new_session=True)
+try:
+    sys.exit(proc.wait(timeout=115))
+except subprocess.TimeoutExpired:
+    print("Dependency install exceeded 115s; killing process group", flush=True)
+    try:
+        os.killpg(proc.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    proc.wait()
+    sys.exit(124)
+PYEOF
 fi
 
 # Never wait forever on a dpkg lock left by a killed attempt, and fail fast
@@ -13,22 +28,21 @@ fi
 APT_OPTS=(-o DPkg::Lock::Timeout=30 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=2)
 
 echo "==> Installing streaming dependencies"
-sudo apt-get "${APT_OPTS[@]}" update -y
-sudo DEBIAN_FRONTEND=noninteractive apt-get "${APT_OPTS[@]}" install -y --no-install-recommends \
-  ffmpeg \
-  xvfb \
-  unclutter-xfixes \
-  xdotool \
-  x11-utils \
-  pipewire \
-  pipewire-pulse \
-  wireplumber \
-  pulseaudio-utils \
-  fonts-liberation \
-  ca-certificates \
-  curl \
-  python3 \
-  yt-dlp
+# Only install what is missing: on the runner most of these are preinstalled,
+# and a full apt update+install is what blew past the 2-minute budget.
+PACKAGES=(ffmpeg xvfb unclutter-xfixes xdotool x11-utils pipewire pipewire-pulse
+  wireplumber pulseaudio-utils fonts-liberation ca-certificates curl python3 yt-dlp)
+MISSING=()
+for pkg in "${PACKAGES[@]}"; do
+  dpkg -s "$pkg" >/dev/null 2>&1 || MISSING+=("$pkg")
+done
+if (( ${#MISSING[@]} > 0 )); then
+  echo "==> Missing: ${MISSING[*]}"
+  sudo apt-get "${APT_OPTS[@]}" update -y
+  sudo DEBIAN_FRONTEND=noninteractive apt-get "${APT_OPTS[@]}" install -y --no-install-recommends "${MISSING[@]}"
+else
+  echo "==> All streaming dependencies already present"
+fi
 if ! command -v google-chrome >/dev/null 2>&1 && ! command -v chromium-browser >/dev/null 2>&1 && ! command -v chromium >/dev/null 2>&1; then
   echo "==> Installing Chromium"
   sudo DEBIAN_FRONTEND=noninteractive apt-get "${APT_OPTS[@]}" install -y --no-install-recommends chromium-browser \
