@@ -211,7 +211,7 @@ if [[ "$AUDIO_MODE" == "silent" ]] && command -v pipewire >/dev/null 2>&1 && com
   else
     dump_audio_backend_logs
   fi
-else
+elif [[ "$AUDIO_MODE" == "silent" ]]; then
   audio_log "ERROR: PipeWire packages are unavailable"
 fi
 
@@ -221,7 +221,7 @@ if [[ "$AUDIO_MODE" == "silent" ]] && [[ "$PULSE_READY" == "1" ]] && command -v 
   # the real audio diagnostics.
   unset DBUS_SESSION_BUS_ADDRESS DBUS_STARTER_ADDRESS DBUS_STARTER_BUS_TYPE
   if pactl info >> "$AUDIO_LOG" 2>&1; then
-    if pactl list short sinks 2>/dev/null | grep -q "stream_audio"; then
+    if pactl list short sinks 2>/dev/null | awk '$2 == "stream_audio" { found = 1 } END { exit !found }'; then
       audio_log "PipeWire pulse-compat stream_audio sink already exists"
     else
       audio_log "Creating PipeWire pulse-compat stream_audio null sink"
@@ -281,7 +281,7 @@ fi
   --autoplay-policy=no-user-gesture-required \
   --user-data-dir=/tmp/chrome-stream-profile \
   "http://127.0.0.1:8765/overlay/" \
-  >/tmp/chrome.log 2> >(tee -a "$AUDIO_LOG" >>/tmp/chrome.log) &
+  >>/tmp/chrome.log 2>&1 &
 CHROME_PID=$!
 sleep 4
 
@@ -323,14 +323,14 @@ fi
 if [[ "$AUDIO_MODE" == "file" ]]; then
   audio_log "Starting FFmpeg with local audio files"
   ffmpeg -hide_banner -loglevel error \
-    -stream_loop -1 -f concat -safe 0 -i "$AUDIO_PLAYLIST" \
+    -re -stream_loop -1 -f concat -safe 0 -i "$AUDIO_PLAYLIST" \
     -thread_queue_size 512 -f x11grab -draw_mouse 0 -video_size "${WIDTH}x${HEIGHT}" -framerate "$FPS" -i "$DISPLAY" \
     -map 1:v:0 -map 0:a:0 \
     -c:v libx264 -preset ultrafast -tune zerolatency -pix_fmt yuv420p \
     -b:v "$BITRATE" -maxrate "$BITRATE" -bufsize 5000k -g $((FPS * 2)) \
     -c:a aac -b:a 128k -ar 44100 \
     -f flv "${YOUTUBE_RTMP_URL}/${YOUTUBE_STREAM_KEY}" \
-    >/tmp/ffmpeg.log 2> >(tee -a "$AUDIO_LOG" >&2) &
+    >>/tmp/ffmpeg.log 2>&1 &
 else
   audio_log "WARNING: Starting FFmpeg with silent audio fallback"
   ffmpeg -hide_banner -loglevel error \
@@ -341,7 +341,7 @@ else
     -b:v "$BITRATE" -maxrate "$BITRATE" -bufsize 5000k -g $((FPS * 2)) \
     -c:a aac -b:a 128k -ar 44100 \
     -f flv "${YOUTUBE_RTMP_URL}/${YOUTUBE_STREAM_KEY}" \
-    >/tmp/ffmpeg.log 2> >(tee -a "$AUDIO_LOG" >&2) &
+    >>/tmp/ffmpeg.log 2>&1 &
 fi
 FFMPEG_PID=$!
 audio_log "FFmpeg started with PID $FFMPEG_PID"
