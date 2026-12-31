@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Self-enforce the 2-minute budget: the workflow's SIGTERM does not stop
+# sudo/apt-get (it ignores it while dpkg runs and keeps the dpkg lock, so
+# retries stall on the lock). timeout -k escalates to SIGKILL, which does.
+if [[ -z "${CHECK_DEPS_WRAPPED:-}" ]] && command -v timeout >/dev/null 2>&1; then
+  CHECK_DEPS_WRAPPED=1 exec timeout -k 10 115 bash "$0" "$@"
+fi
+
 # Never wait forever on a dpkg lock left by a killed attempt, and fail fast
 # on a hung mirror instead of stalling the whole segment.
 APT_OPTS=(-o DPkg::Lock::Timeout=30 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=2)
